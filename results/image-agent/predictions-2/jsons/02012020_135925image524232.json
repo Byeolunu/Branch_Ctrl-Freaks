@@ -1,0 +1,16 @@
+{
+  "image": "data\\vehide\\validation\\validation\\02012020_135925image524232.jpg",
+  "detections": [
+    {
+      "class_id": 2,
+      "class_name": "car",
+      "confidence": 0.299961,
+      "xyxy": [
+        1.2,
+        2.41,
+        779.49,
+        596.96
+      ]
+    }
+  ]
+}

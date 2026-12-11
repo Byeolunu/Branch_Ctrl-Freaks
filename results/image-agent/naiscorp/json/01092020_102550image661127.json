@@ -1,0 +1,74 @@
+{
+  "agent": "vericlaim-naiscorp-pretrained-baseline",
+  "image": "C:\\Users\\PREDATOR HELIOS 300\\Documents\\AI\\AXA-Project\\Branch_Ctrl-Freaks\\data\\vehide\\validation\\validation\\01092020_102550image661127.jpg",
+  "model": "Naiscorp/car-damage-detection",
+  "device": "cuda",
+  "confidence_threshold": 0.5,
+  "image_size": {
+    "width": 800,
+    "height": 600
+  },
+  "detections": [
+    {
+      "class_id": 4,
+      "label_en": "Puncture",
+      "vericlaim_class": "thung",
+      "confidence": 0.999219,
+      "xyxy": [
+        276.87,
+        305.69,
+        345.58,
+        349.15
+      ]
+    },
+    {
+      "class_id": 1,
+      "label_en": "Paint scratch",
+      "vericlaim_class": "tray_son",
+      "confidence": 0.944169,
+      "xyxy": [
+        285.49,
+        99.28,
+        641.17,
+        406.59
+      ]
+    },
+    {
+      "class_id": 4,
+      "label_en": "Puncture",
+      "vericlaim_class": "thung",
+      "confidence": 0.902449,
+      "xyxy": [
+        412.72,
+        264.66,
+        438.68,
+        289.31
+      ]
+    },
+    {
+      "class_id": 0,
+      "label_en": "Dent",
+      "vericlaim_class": "mop_lom",
+      "confidence": 0.899459,
+      "xyxy": [
+        242.6,
+        63.06,
+        723.66,
+        415.82
+      ]
+    },
+    {
+      "class_id": 0,
+      "label_en": "Dent",
+      "vericlaim_class": "mop_lom",
+      "confidence": 0.895781,
+      "xyxy": [
+        589.31,
+        271.13,
+        792.97,
+        513.25
+      ]
+    }
+  ],
+  "note": "Third-party pretrained model output. Its classes are mapped by label meaning to VehiDE names; weights were trained on a separate, unpublished dataset. Review detections against the image; this is not a claim decision."
+}

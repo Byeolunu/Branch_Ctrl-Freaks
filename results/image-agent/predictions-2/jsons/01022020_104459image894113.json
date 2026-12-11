@@ -1,0 +1,16 @@
+{
+  "image": "data\\vehide\\validation\\validation\\01022020_104459image894113.jpg",
+  "detections": [
+    {
+      "class_id": 14,
+      "class_name": "bird",
+      "confidence": 0.378626,
+      "xyxy": [
+        517.67,
+        730.35,
+        1617.58,
+        1221.4
+      ]
+    }
+  ]
+}

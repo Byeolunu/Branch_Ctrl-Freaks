@@ -1,0 +1,21 @@
+{
+  "claim_id": "CLM-SYN-002",
+  "decision": "undetermined",
+  "coverage_decision": "undetermined",
+  "route": "human_review",
+  "fraud_score": 0.0,
+  "fraud_risk": "unknown",
+  "fraud_signals": [
+    "Insufficient repair evidence to assess fraud risk."
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-incident-date",
+    "C-03"
+  ],
+  "confidence": 0.45,
+  "needs_human_review": true,
+  "explanation": "The evidence is incomplete or ambiguous, so the claim requires human review.",
+  "draft_letter_fr": "Votre dossier necessite des justificatifs complementaires ou une revue par un gestionnaire.",
+  "processing_errors": []
+}

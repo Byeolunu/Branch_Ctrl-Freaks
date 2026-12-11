@@ -1,0 +1,27 @@
+{
+  "image": "data\\vehide\\validation\\validation\\02012020_103741image730348.jpg",
+  "detections": [
+    {
+      "class_id": 72,
+      "class_name": "refrigerator",
+      "confidence": 0.39678,
+      "xyxy": [
+        4.14,
+        2.05,
+        841.59,
+        594.42
+      ]
+    },
+    {
+      "class_id": 28,
+      "class_name": "suitcase",
+      "confidence": 0.325046,
+      "xyxy": [
+        0.55,
+        348.0,
+        339.73,
+        592.14
+      ]
+    }
+  ]
+}

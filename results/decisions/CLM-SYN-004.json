@@ -1,0 +1,19 @@
+{
+  "claim_id": "CLM-SYN-004",
+  "decision": "not_covered",
+  "coverage_decision": "not_covered",
+  "route": "automatic",
+  "fraud_score": 0.12,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-incident-date",
+    "C-02"
+  ],
+  "confidence": 0.95,
+  "needs_human_review": false,
+  "explanation": "The reported event is outside the collision coverage available in this policy.",
+  "draft_letter_fr": "Nous ne pouvons pas donner une suite favorable a cette demande au titre de la garantie examinee.",
+  "processing_errors": []
+}

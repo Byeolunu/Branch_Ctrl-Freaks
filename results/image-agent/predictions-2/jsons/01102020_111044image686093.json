@@ -1,0 +1,27 @@
+{
+  "image": "data\\vehide\\validation\\validation\\01102020_111044image686093.jpg",
+  "detections": [
+    {
+      "class_id": 0,
+      "class_name": "person",
+      "confidence": 0.525547,
+      "xyxy": [
+        0.23,
+        995.02,
+        261.73,
+        1210.28
+      ]
+    },
+    {
+      "class_id": 79,
+      "class_name": "toothbrush",
+      "confidence": 0.298742,
+      "xyxy": [
+        48.2,
+        666.22,
+        871.64,
+        1219.82
+      ]
+    }
+  ]
+}

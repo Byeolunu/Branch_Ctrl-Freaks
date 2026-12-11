@@ -1,0 +1,16 @@
+{
+  "image": "data\\vehide\\validation\\validation\\01042020_091351image21145.jpg",
+  "detections": [
+    {
+      "class_id": 9,
+      "class_name": "traffic light",
+      "confidence": 0.504775,
+      "xyxy": [
+        768.53,
+        132.69,
+        799.73,
+        244.48
+      ]
+    }
+  ]
+}

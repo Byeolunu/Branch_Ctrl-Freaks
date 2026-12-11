@@ -6,8 +6,17 @@ __pycache__/
 .next/
 node_modules/
 data/raw/
+data/vehide/image/
+data/vehide/validation/
+data/vehide/0Train_via_annos.json
+data/vehide/0Val_via_annos.json
+artifacts/vehide_yolo/
+/data/vehide/
 *.log
 participants-github.csv
 invite-results-*.csv
 HackShield-2026-Data-AI-participants.xlsx
 participants-email-list*.txt
+weights/clip/ViT-B-32.pt
+yolo26n.pt
+yolov8s-world.pt

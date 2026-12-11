@@ -1,0 +1,25 @@
+{
+  "claim_id": "CLM-SYN-003",
+  "decision": "undetermined",
+  "coverage_decision": "undetermined",
+  "route": "fraud_review",
+  "fraud_score": 0.92,
+  "fraud_risk": "high",
+  "fraud_signals": [
+    "Declared amount EUR 9800 and estimate EUR 1850 differ by 81%.",
+    "Repair estimate date 2026-11-18 precedes incident date 2026-11-25."
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-pdf-estimate-amount",
+    "ev-pdf-estimate-date",
+    "C-01",
+    "C-04"
+  ],
+  "confidence": 0.3,
+  "needs_human_review": true,
+  "explanation": "Material inconsistencies require fraud review; a fraud signal is not proof of fraud.",
+  "draft_letter_fr": "Votre dossier necessite des justificatifs complementaires ou une revue par un gestionnaire.",
+  "processing_errors": []
+}

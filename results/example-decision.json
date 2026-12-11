@@ -1,0 +1,21 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "coverage_decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.12,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 1550.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-pdf-estimate-amount",
+    "C-01",
+    "C-05"
+  ],
+  "confidence": 0.91,
+  "needs_human_review": false,
+  "explanation": "Collision damage is within the policy period. The eligible amount is EUR 1850 less the EUR 300 deductible.",
+  "draft_letter_fr": "Nous acceptons la prise en charge du sinistre. Le montant eligible estime est de 1550.00 EUR, sous reserve des conditions du contrat.",
+  "processing_errors": []
+}

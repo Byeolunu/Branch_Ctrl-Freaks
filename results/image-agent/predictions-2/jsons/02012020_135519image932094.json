@@ -1,0 +1,16 @@
+{
+  "image": "data\\vehide\\validation\\validation\\02012020_135519image932094.jpg",
+  "detections": [
+    {
+      "class_id": 43,
+      "class_name": "knife",
+      "confidence": 0.343887,
+      "xyxy": [
+        2.79,
+        115.06,
+        520.83,
+        588.84
+      ]
+    }
+  ]
+}

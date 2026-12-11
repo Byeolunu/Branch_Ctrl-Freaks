@@ -1,0 +1,24 @@
+{
+  "agent": "vericlaim-yolo-world-baseline",
+  "image": "C:\\Users\\PREDATOR HELIOS 300\\Documents\\AI\\AXA-Project\\Branch_Ctrl-Freaks\\data\\vehide\\validation\\validation\\02012020_110416image810090.jpg",
+  "model": "yolov8s-world.pt",
+  "mode": "zero_shot_text_prompt_detection",
+  "confidence_threshold": 0.2,
+  "max_box_area_ratio": 0.7,
+  "detections": [
+    {
+      "prompt_id": 1,
+      "prompt": "missing vehicle body part",
+      "confidence": 0.202275,
+      "box_area_ratio": 0.40828,
+      "xyxy": [
+        242.03,
+        0.0,
+        750.79,
+        385.2
+      ]
+    }
+  ],
+  "suppressed_large_box_count": 0,
+  "note": "Exploratory zero-shot detections. Prompts approximate VehiDE damage concepts but are not trained VehiDE classes. Large boxes may be suppressed; inspect image and annotations. This output is not a claim decision."
+}

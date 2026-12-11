@@ -1,0 +1,38 @@
+{
+  "agent": "vericlaim-naiscorp-pretrained-baseline",
+  "image": "C:\\Users\\PREDATOR HELIOS 300\\Documents\\AI\\AXA-Project\\Branch_Ctrl-Freaks\\data\\vehide\\validation\\validation\\02012020_084441image987642.jpg",
+  "model": "Naiscorp/car-damage-detection",
+  "device": "cuda",
+  "confidence_threshold": 0.5,
+  "image_size": {
+    "width": 2016,
+    "height": 1512
+  },
+  "detections": [
+    {
+      "class_id": 1,
+      "label_en": "Paint scratch",
+      "vericlaim_class": "tray_son",
+      "confidence": 0.992223,
+      "xyxy": [
+        72.75,
+        506.76,
+        1586.59,
+        1001.38
+      ]
+    },
+    {
+      "class_id": 1,
+      "label_en": "Paint scratch",
+      "vericlaim_class": "tray_son",
+      "confidence": 0.935638,
+      "xyxy": [
+        1627.6,
+        832.71,
+        2010.14,
+        1275.84
+      ]
+    }
+  ],
+  "note": "Third-party pretrained model output. Its classes are mapped by label meaning to VehiDE names; weights were trained on a separate, unpublished dataset. Review detections against the image; this is not a claim decision."
+}

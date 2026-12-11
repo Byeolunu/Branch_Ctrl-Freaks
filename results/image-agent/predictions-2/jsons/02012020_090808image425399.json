@@ -1,0 +1,16 @@
+{
+  "image": "data\\vehide\\validation\\validation\\02012020_090808image425399.jpg",
+  "detections": [
+    {
+      "class_id": 54,
+      "class_name": "donut",
+      "confidence": 0.349888,
+      "xyxy": [
+        1736.96,
+        886.04,
+        2014.17,
+        1198.82
+      ]
+    }
+  ]
+}

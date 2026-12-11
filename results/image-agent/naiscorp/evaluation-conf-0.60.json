@@ -1,0 +1,162 @@
+{
+  "model": "Naiscorp/car-damage-detection",
+  "evaluation": "VehiDE validation; bounding-box matching against axis-aligned boxes from VIA polygons",
+  "device": "cuda",
+  "images": 2322,
+  "validation_paths": 2324,
+  "missing_images": 0,
+  "unreadable_images": 2,
+  "unreadable_files": [
+    {
+      "file": "24032020_094730image64439.jpg",
+      "error": "image file is truncated (0 bytes not processed)"
+    },
+    {
+      "file": "24032020_140438image435324.jpg",
+      "error": "image file is truncated (83 bytes not processed)"
+    }
+  ],
+  "invalid_or_unmapped_regions": 0,
+  "ground_truth_instances": 6030,
+  "predictions_before_report_threshold": 30084,
+  "iou_thresholds_for_map": [
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "map50": 0.4617372237018031,
+  "map50_95": 0.27062151687413033,
+  "operating_point_iou50": {
+    "confidence_threshold": 0.6,
+    "tp": 2311,
+    "fp": 1938,
+    "fn": 3719,
+    "precision": 0.5438926806307366,
+    "recall": 0.3832504145936982,
+    "f1": 0.4496546356649479
+  },
+  "per_class": {
+    "be_den": {
+      "ground_truth_instances": 458,
+      "predictions": 2254,
+      "ap50": 0.5288619319970762,
+      "ap50_95": 0.27513006062507206
+    },
+    "mat_bo_phan": {
+      "ground_truth_instances": 448,
+      "predictions": 2025,
+      "ap50": 0.6472102272226027,
+      "ap50_95": 0.44179379683066183
+    },
+    "mop_lom": {
+      "ground_truth_instances": 971,
+      "predictions": 4384,
+      "ap50": 0.25892915523009546,
+      "ap50_95": 0.11238278229055434
+    },
+    "rach": {
+      "ground_truth_instances": 963,
+      "predictions": 5630,
+      "ap50": 0.2821754895807616,
+      "ap50_95": 0.14753873118843988
+    },
+    "thung": {
+      "ground_truth_instances": 416,
+      "predictions": 2915,
+      "ap50": 0.48015987410804684,
+      "ap50_95": 0.2566870995778907
+    },
+    "tray_son": {
+      "ground_truth_instances": 2378,
+      "predictions": 10994,
+      "ap50": 0.2678937059212182,
+      "ap50_95": 0.1328291081962955
+    },
+    "vo_kinh": {
+      "ground_truth_instances": 396,
+      "predictions": 1882,
+      "ap50": 0.7669301818528208,
+      "ap50_95": 0.5279890394099976
+    }
+  },
+  "operating_point_per_class": {
+    "be_den": {
+      "confidence_threshold": 0.6,
+      "iou_threshold": 0.5,
+      "tp": 242,
+      "fp": 95,
+      "fn": 216,
+      "precision": 0.7181008902077152,
+      "recall": 0.5283842794759825,
+      "f1": 0.608805031446541
+    },
+    "mat_bo_phan": {
+      "confidence_threshold": 0.6,
+      "iou_threshold": 0.5,
+      "tp": 280,
+      "fp": 88,
+      "fn": 168,
+      "precision": 0.7608695652173914,
+      "recall": 0.625,
+      "f1": 0.6862745098039216
+    },
+    "mop_lom": {
+      "confidence_threshold": 0.6,
+      "iou_threshold": 0.5,
+      "tp": 264,
+      "fp": 228,
+      "fn": 707,
+      "precision": 0.5365853658536586,
+      "recall": 0.27188465499485065,
+      "f1": 0.3609022556390977
+    },
+    "rach": {
+      "confidence_threshold": 0.6,
+      "iou_threshold": 0.5,
+      "tp": 309,
+      "fp": 383,
+      "fn": 654,
+      "precision": 0.44653179190751446,
+      "recall": 0.32087227414330216,
+      "f1": 0.3734138972809668
+    },
+    "thung": {
+      "confidence_threshold": 0.6,
+      "iou_threshold": 0.5,
+      "tp": 196,
+      "fp": 155,
+      "fn": 220,
+      "precision": 0.5584045584045584,
+      "recall": 0.47115384615384615,
+      "f1": 0.5110821382007823
+    },
+    "tray_son": {
+      "confidence_threshold": 0.6,
+      "iou_threshold": 0.5,
+      "tp": 732,
+      "fp": 936,
+      "fn": 1646,
+      "precision": 0.43884892086330934,
+      "recall": 0.30782169890664424,
+      "f1": 0.3618388531883342
+    },
+    "vo_kinh": {
+      "confidence_threshold": 0.6,
+      "iou_threshold": 0.5,
+      "tp": 288,
+      "fp": 53,
+      "fn": 108,
+      "precision": 0.844574780058651,
+      "recall": 0.7272727272727273,
+      "f1": 0.7815468113975578
+    }
+  },
+  "caveat": "A limited run uses the first sorted validation filenames and is only a smoke/sample evaluation. Metrics are box-based; source polygons are reduced to axis-aligned boxes. Do not tune thresholds on validation results and report the same scores as an unbiased test result."
+}

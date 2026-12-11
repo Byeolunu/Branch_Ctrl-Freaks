@@ -1,0 +1,50 @@
+{
+  "agent": "vericlaim-naiscorp-pretrained-baseline",
+  "image": "C:\\Users\\PREDATOR HELIOS 300\\Documents\\AI\\AXA-Project\\Branch_Ctrl-Freaks\\data\\vehide\\validation\\validation\\02012020_111609image605086.jpg",
+  "model": "Naiscorp/car-damage-detection",
+  "device": "cuda",
+  "confidence_threshold": 0.5,
+  "image_size": {
+    "width": 2016,
+    "height": 1512
+  },
+  "detections": [
+    {
+      "class_id": 5,
+      "label_en": "Broken lamp",
+      "vericlaim_class": "be_den",
+      "confidence": 0.999422,
+      "xyxy": [
+        570.09,
+        547.41,
+        1386.7,
+        902.74
+      ]
+    },
+    {
+      "class_id": 1,
+      "label_en": "Paint scratch",
+      "vericlaim_class": "tray_son",
+      "confidence": 0.96357,
+      "xyxy": [
+        702.54,
+        946.56,
+        891.1,
+        1014.21
+      ]
+    },
+    {
+      "class_id": 0,
+      "label_en": "Dent",
+      "vericlaim_class": "mop_lom",
+      "confidence": 0.721227,
+      "xyxy": [
+        779.86,
+        915.19,
+        1443.01,
+        1383.81
+      ]
+    }
+  ],
+  "note": "Third-party pretrained model output. Its classes are mapped by label meaning to VehiDE names; weights were trained on a separate, unpublished dataset. Review detections against the image; this is not a claim decision."
+}

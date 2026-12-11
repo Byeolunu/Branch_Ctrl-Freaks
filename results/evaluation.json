@@ -1,0 +1,56 @@
+{
+  "dataset": "data/synthetic-dataset/expected-results.json",
+  "sample_count": 4,
+  "decision_accuracy": 1.0,
+  "route_accuracy": 1.0,
+  "fraud_risk_accuracy": 1.0,
+  "required_citation_coverage": 1.0,
+  "citation_validity_rate": 1.0,
+  "human_review_rate": 0.5,
+  "latency_seconds_mean": 0.004163899999980458,
+  "latency_seconds_p95": 0.006151800000225194,
+  "estimated_external_cost_eur_per_case": 0.0,
+  "caveat": "Development fixtures only; these four visible cases are not an independent holdout or production benchmark.",
+  "cases": [
+    {
+      "claim_id": "CLM-SYN-001",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_risk_correct": true,
+      "required_citations_present": true,
+      "citation_validity": true,
+      "fraud_score": 0.12,
+      "route": "automatic"
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_risk_correct": true,
+      "required_citations_present": true,
+      "citation_validity": true,
+      "fraud_score": 0.0,
+      "route": "human_review"
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_risk_correct": true,
+      "required_citations_present": true,
+      "citation_validity": true,
+      "fraud_score": 0.92,
+      "route": "fraud_review"
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_risk_correct": true,
+      "required_citations_present": true,
+      "citation_validity": true,
+      "fraud_score": 0.12,
+      "route": "automatic"
+    }
+  ]
+}

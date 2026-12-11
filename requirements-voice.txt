@@ -1,0 +1,2 @@
+# Local speech transcription only; no API key required.
+faster-whisper

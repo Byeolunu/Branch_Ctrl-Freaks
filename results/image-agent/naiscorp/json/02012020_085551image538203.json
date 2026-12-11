@@ -1,0 +1,74 @@
+{
+  "agent": "vericlaim-naiscorp-pretrained-baseline",
+  "image": "C:\\Users\\PREDATOR HELIOS 300\\Documents\\AI\\AXA-Project\\Branch_Ctrl-Freaks\\data\\vehide\\validation\\validation\\02012020_085551image538203.jpg",
+  "model": "Naiscorp/car-damage-detection",
+  "device": "cuda",
+  "confidence_threshold": 0.5,
+  "image_size": {
+    "width": 1632,
+    "height": 1224
+  },
+  "detections": [
+    {
+      "class_id": 2,
+      "label_en": "Tear",
+      "vericlaim_class": "rach",
+      "confidence": 0.986752,
+      "xyxy": [
+        147.71,
+        41.07,
+        1564.04,
+        418.17
+      ]
+    },
+    {
+      "class_id": 2,
+      "label_en": "Tear",
+      "vericlaim_class": "rach",
+      "confidence": 0.969573,
+      "xyxy": [
+        228.22,
+        521.33,
+        991.21,
+        641.2
+      ]
+    },
+    {
+      "class_id": 0,
+      "label_en": "Dent",
+      "vericlaim_class": "mop_lom",
+      "confidence": 0.861424,
+      "xyxy": [
+        382.87,
+        5.3,
+        1511.31,
+        333.83
+      ]
+    },
+    {
+      "class_id": 0,
+      "label_en": "Dent",
+      "vericlaim_class": "mop_lom",
+      "confidence": 0.665238,
+      "xyxy": [
+        1325.69,
+        432.98,
+        1417.27,
+        506.87
+      ]
+    },
+    {
+      "class_id": 1,
+      "label_en": "Paint scratch",
+      "vericlaim_class": "tray_son",
+      "confidence": 0.619454,
+      "xyxy": [
+        1329.46,
+        432.74,
+        1412.72,
+        503.72
+      ]
+    }
+  ],
+  "note": "Third-party pretrained model output. Its classes are mapped by label meaning to VehiDE names; weights were trained on a separate, unpublished dataset. Review detections against the image; this is not a claim decision."
+}

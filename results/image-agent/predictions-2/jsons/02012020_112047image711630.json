@@ -1,0 +1,60 @@
+{
+  "image": "data\\vehide\\validation\\validation\\02012020_112047image711630.jpg",
+  "detections": [
+    {
+      "class_id": 0,
+      "class_name": "person",
+      "confidence": 0.351556,
+      "xyxy": [
+        0.2,
+        118.59,
+        74.73,
+        354.22
+      ]
+    },
+    {
+      "class_id": 33,
+      "class_name": "kite",
+      "confidence": 0.351498,
+      "xyxy": [
+        0.0,
+        116.81,
+        74.03,
+        354.09
+      ]
+    },
+    {
+      "class_id": 33,
+      "class_name": "kite",
+      "confidence": 0.332611,
+      "xyxy": [
+        343.31,
+        223.79,
+        368.67,
+        347.37
+      ]
+    },
+    {
+      "class_id": 33,
+      "class_name": "kite",
+      "confidence": 0.285579,
+      "xyxy": [
+        0.21,
+        118.78,
+        17.34,
+        190.03
+      ]
+    },
+    {
+      "class_id": 33,
+      "class_name": "kite",
+      "confidence": 0.252396,
+      "xyxy": [
+        0.19,
+        302.06,
+        74.02,
+        353.75
+      ]
+    }
+  ]
+}

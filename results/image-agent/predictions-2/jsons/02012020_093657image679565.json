@@ -1,0 +1,16 @@
+{
+  "image": "data\\vehide\\validation\\validation\\02012020_093657image679565.jpg",
+  "detections": [
+    {
+      "class_id": 45,
+      "class_name": "bowl",
+      "confidence": 0.300566,
+      "xyxy": [
+        0.0,
+        0.89,
+        799.56,
+        539.54
+      ]
+    }
+  ]
+}

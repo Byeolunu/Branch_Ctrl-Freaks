@@ -1,0 +1,38 @@
+{
+  "agent": "vericlaim-naiscorp-pretrained-baseline",
+  "image": "C:\\Users\\PREDATOR HELIOS 300\\Documents\\AI\\AXA-Project\\Branch_Ctrl-Freaks\\data\\vehide\\validation\\validation\\02012020_093527image497903.jpg",
+  "model": "Naiscorp/car-damage-detection",
+  "device": "cuda",
+  "confidence_threshold": 0.5,
+  "image_size": {
+    "width": 800,
+    "height": 600
+  },
+  "detections": [
+    {
+      "class_id": 3,
+      "label_en": "Missing part",
+      "vericlaim_class": "mat_bo_phan",
+      "confidence": 0.997095,
+      "xyxy": [
+        340.89,
+        61.73,
+        500.28,
+        410.31
+      ]
+    },
+    {
+      "class_id": 4,
+      "label_en": "Puncture",
+      "vericlaim_class": "thung",
+      "confidence": 0.969124,
+      "xyxy": [
+        495.96,
+        334.52,
+        522.87,
+        351.99
+      ]
+    }
+  ],
+  "note": "Third-party pretrained model output. Its classes are mapped by label meaning to VehiDE names; weights were trained on a separate, unpublished dataset. Review detections against the image; this is not a claim decision."
+}

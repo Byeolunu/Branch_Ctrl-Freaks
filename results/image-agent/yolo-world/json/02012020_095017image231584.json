@@ -1,0 +1,11 @@
+{
+  "agent": "vericlaim-yolo-world-baseline",
+  "image": "C:\\Users\\PREDATOR HELIOS 300\\Documents\\AI\\AXA-Project\\Branch_Ctrl-Freaks\\data\\vehide\\validation\\validation\\02012020_095017image231584.jpg",
+  "model": "yolov8s-world.pt",
+  "mode": "zero_shot_text_prompt_detection",
+  "confidence_threshold": 0.2,
+  "max_box_area_ratio": 0.7,
+  "detections": [],
+  "suppressed_large_box_count": 0,
+  "note": "Exploratory zero-shot detections. Prompts approximate VehiDE damage concepts but are not trained VehiDE classes. Large boxes may be suppressed; inspect image and annotations. This output is not a claim decision."
+}
