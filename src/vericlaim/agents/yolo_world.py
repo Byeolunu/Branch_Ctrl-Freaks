@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_OUTPUT = ROOT / "results" / "image-agent" / "yolo-world"
 DEFAULT_PROMPTS = (
     "broken vehicle headlight",

@@ -54,21 +54,50 @@ Le pack de cas synthetiques inclut aussi des declarations, polices, clauses de c
 ## Structure
 
 ```text
-BRIEF.md                 Sujet et objectifs
-ARCHITECTURE.md          Architecture cible et flux de demo
-DATASETS.md              Donnees autorisees et regles de confidentialite
-EVALUATION.md            Mesures et grille de notation
-SUBMISSION.md            Checklist de rendu des equipes
-EVALUATOR_GUIDE.md       Procedure de notation commune
-contracts/               Contrats JSON de l'interface entre agents
-data/sample-claim/       Dossier synthetique de demonstration
-data/synthetic-dataset/  Cas, polices et contrat synthetiques
-data/vehide/             Instructions pour le dataset image principal
+src/vericlaim/
+  agents/                 Agents form, PDF, image, audio, contract, fraud
+  core/                   Orchestrateur et workflow deterministes
+  evidence/               Modeles, construction, validation, persistance
+  evaluation/             Metriques des modeles et evaluation
+  intelligence/           OCR, retrieval, RAG et clients LLM locaux
+  utils/                  Parsing et fonctions partagees
+scripts/                  Entrainement Modal et outils de developpement
+contracts/                Schemas JSON d'echange
+tests/                    Tests automatises
+data/                     Echantillons synthetiques et instructions datasets
 ```
+
+Le package et les dependances sont declares dans `pyproject.toml`. Installez uniquement les groupes utiles : `pip install -e ".[llm]"` pour le pipeline contractuel avec Ollama/LM Studio, `pip install -e ".[vision]"` pour YOLO, `pip install -e ".[voice]"` pour la transcription audio, et `pip install -e ".[naiscorp]"` pour le modele tiers. `pip install -e ".[llm,vision,voice]"` installe les trois ensembles. Les fichiers `requirements-*.txt` gardent des raccourcis compatibles pour les instructions existantes.
+
+Le detail des changements et des controles effectues est dans [IMPLEMENTATION_NOTES.md](IMPLEMENTATION_NOTES.md).
 
 ## Services optionnels
 
 Une implementation locale est acceptable. Les services suivants sont facultatifs : un fournisseur LLM, Supabase pour la persistance et Langfuse pour la tracabilite. Les equipes doivent documenter leurs choix et les limites de leur prototype.
+
+## Integration EvidenceStore, contrat et risque
+
+Le workflow deterministe existant collecte les faits du formulaire et des PDF, puis construit un EvidenceStore valide par Pydantic et par `contracts/evidence-store.schema.json`. Les resultats JSON deja produits par les agents image et audio peuvent etre raccordes par nom de fichier joint :
+
+```powershell
+pip install -e ".[llm]"
+$env:VERICLAIM_LLM_BACKEND = "lmstudio"
+$env:VERICLAIM_LLM_BASE_URL = "http://localhost:1234/v1"
+# Dans LM Studio : charger Nemotron puis demarrer le serveur local (port 1234).
+# VERICLAIM_MODEL est optionnel : sans lui, le premier modele expose par /v1/models est utilise.
+python -c "from vericlaim.intelligence.llm_client import check_llm; print(check_llm())"
+python -m vericlaim.main --claim data/sample-claim/claim.json `
+  --image-results results/image-agent/naiscorp/json `
+  --audio-results results/voice-agent `
+  --question "La garantie s'applique-t-elle a ce sinistre ?" `
+  --out outputs/demo
+```
+
+Les dossiers de resultats image/audio sont optionnels. Seuls les resultats dont le nom d'image/audio correspond a une piece jointe du claim sont importes. `--no-llm` garde la recherche et la validation des citations, mais force le raisonneur contractuel a s'abstenir. Le backend par defaut reste Ollama (`VERICLAIM_LLM_BACKEND=ollama`, `OLLAMA_HOST`, `VERICLAIM_MODEL`). Pour LM Studio, le client utilise son API OpenAI compatible sur `http://localhost:1234/v1`; le modele est l'identifiant expose par LM Studio, pas le chemin de son dossier GGUF. Pour un serveur Bionic ou un autre serveur compatible, choisir `VERICLAIM_LLM_BACKEND=openai_compatible` et definir `VERICLAIM_LLM_BASE_URL` selon son endpoint.
+
+LM Studio documente les sorties JSON par schema via `/v1/chat/completions` et le SDK OpenAI. Verifier que le modele charge accepte cette fonctionnalite; la documentation signale que les petits modeles, notamment sous 7B, peuvent ne pas la prendre en charge. Dans ce cas, la validation locale VeriClaim fera abstention si la sortie ne respecte pas le schema. [Documentation LM Studio sur les sorties structurees](https://github.com/lmstudio-ai/docs/blob/main/1_developer/3_openai-compat/structured-output.md).
+
+Le score du Fraud Aggregator est un indicateur deterministe de priorite de revue, pas une probabilite ni un constat de fraude. Il ne declenche actuellement que des controles de cohérence sur l'ecart montant declare/devis et sur la date du sinistre par rapport a la periode de police. Les preuves image/audio restent des observations candidates et peuvent imposer une revue humaine via `consistency.issues`.
 
 ## Licence des donnees
 

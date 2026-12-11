@@ -55,6 +55,15 @@ ANSWER_SCHEMA = {
 }
 
 
+def _schema_for_retrieval(retrieved: list[dict]) -> dict[str, Any]:
+    """Constrain structured output to clause IDs present in retrieved sources."""
+    schema = json.loads(json.dumps(ANSWER_SCHEMA))
+    allowed = sorted({str(chunk["clause_id"]) for chunk in retrieved if chunk.get("clause_id")})
+    if allowed:
+        schema["properties"]["citations"]["items"]["properties"]["clause_id"]["enum"] = allowed
+    return schema
+
+
 def _abstention(message: str, reason: str) -> dict[str, Any]:
     return {"decision": "undetermined", "answer": message, "reasoning": [reason],
             "citations": [], "abstained": True}
@@ -111,6 +120,9 @@ def generate_answer(question: str, retrieved: list[dict], *, policy_facts: dict 
         result["verification"] = {"valid": True, "citations": [], "errors": [], "reason": "no_relevant_clause"}
         return result
 
+    request_messages: list[dict[str, str]] | None = None
+    draft_raw: str | None = None
+    response_schema = _schema_for_retrieval(retrieved)
     if not use_llm:
         result = _abstention("Mode sans LLM : aucune décision contractuelle automatique n'est émise.",
                              "La génération LLM est désactivée.")
@@ -125,9 +137,10 @@ def generate_answer(question: str, retrieved: list[dict], *, policy_facts: dict 
                       f"CLAUSES CONTRACTUELLES AUTORISÉES :\n{context}\n\n"
                       "N'utilise aucune connaissance externe. Si la portée de la clause est limitée à une garantie, précise cette limite. "
                       "Si les éléments ne suffisent pas, réponds undetermined.")
-            raw = generate_json([{"role": "system", "content": SYSTEM_PROMPT},
-                                 {"role": "user", "content": prompt}], ANSWER_SCHEMA)
-            result = ContractAnswer.model_validate_json(raw).model_dump()
+            request_messages = [{"role": "system", "content": SYSTEM_PROMPT},
+                                {"role": "user", "content": prompt}]
+            draft_raw = generate_json(request_messages, response_schema)
+            result = ContractAnswer.model_validate_json(draft_raw).model_dump()
         except (RuntimeError, ValidationError, json.JSONDecodeError, KeyError, ValueError) as exc:
             result = _abstention("La réponse contractuelle n'a pas pu être validée ; une vérification humaine est nécessaire.",
                                  f"Échec LLM ou validation de sortie : {type(exc).__name__}.")
@@ -137,9 +150,57 @@ def generate_answer(question: str, retrieved: list[dict], *, policy_facts: dict 
 
     verification = validate_citations(result, retrieved)
     if not verification["valid"]:
+        # Give small local models one deterministic chance to remove invented
+        # fact citations and quote only the contract clauses provided to them.
+        if request_messages is not None and draft_raw is not None:
+            allowed_clause_ids = sorted({
+                str(chunk["clause_id"]) for chunk in retrieved if chunk.get("clause_id")
+            })
+            repair_messages = [
+                *request_messages,
+                {"role": "assistant", "content": draft_raw},
+                {"role": "user", "content": (
+                    "Correct the JSON answer. Citation validation failed: "
+                    + "; ".join(verification["errors"])
+                    + ". Allowed citation clause_id values are: "
+                    + json.dumps(allowed_clause_ids)
+                    + ". Cite contract clauses only. Claim facts such as policy_coverage are not clauses and must not appear in citations. "
+                    + "Each quote must be an exact substring of the matching clause. Keep the same conclusion only if supported; otherwise use undetermined with no citations."
+                )},
+            ]
+            try:
+                repaired_raw = generate_json(repair_messages, response_schema)
+                repaired = ContractAnswer.model_validate_json(repaired_raw).model_dump()
+                repaired_verification = validate_citations(repaired, retrieved)
+                if repaired_verification["valid"]:
+                    result = repaired
+                    verification = repaired_verification
+                else:
+                    draft_raw = repaired_raw
+                    result = repaired
+                    verification = repaired_verification
+            except Exception:
+                # Preserve the first invalid draft's diagnostics and abstain below.
+                pass
+
+    if not verification["valid"]:
+        rejected_citations = result.get("citations", [])
+        rejected_errors = verification["errors"]
         result = _abstention("La réponse n'a pas passé la vérification des citations ; aucune conclusion n'est retenue.",
                              "Citation invalide ou preuve insuffisante.")
-        verification = validate_citations(result, retrieved)
+        # Keep failed draft details for debugging; they are never accepted as evidence.
+        result["citation_rejection"] = {
+            "draft_citations": rejected_citations,
+            "errors": rejected_errors,
+        }
+        result["verification"] = {
+            "valid": False,
+            "citations": verification["citations"],
+            "errors": rejected_errors,
+            "reason": "citation_validation_failed",
+        }
+        result["abstained"] = True
+        return result
     result["verification"] = verification
     result["abstained"] = result.get("decision") == "undetermined"
     return result

@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 VEHIDE_ROOT = ROOT / "data" / "vehide"
 OUTPUT_ROOT = ROOT / "artifacts" / "vehide_yolo"
 CLASS_NAMES = ["be_den", "mat_bo_phan", "mop_lom", "rach", "thung", "tray_son", "vo_kinh"]

@@ -1,6 +1,6 @@
 import unittest
 
-from vericlaim.voice_agent import extract_candidates, make_review_flags
+from vericlaim.agents.voice_agent import extract_candidates, make_review_flags
 
 
 class VoiceCandidateExtractionTests(unittest.TestCase):

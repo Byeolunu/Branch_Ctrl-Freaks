@@ -1,21 +1,41 @@
 [build-system]
-requires=["setuptools>=68","wheel"]
-build-backend="setuptools.build_meta"
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name="vericlaim"
-version="0.1.0"
-description="HackShield VeriClaim document extraction and contract RAG"
-requires-python=">=3.10"
-dependencies=["pydantic>=2.7","pymupdf>=1.24","python-dateutil>=2.9","numpy>=1.26"]
+name = "vericlaim"
+version = "0.1.0"
+description = "Local, explainable multimodal auto-claim triage prototype"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.7,<3",
+    "jsonschema>=4.22,<5",
+    "pymupdf>=1.24",
+    "python-dateutil>=2.9",
+    "numpy>=1.26",
+]
+
+[project.scripts]
+vericlaim = "vericlaim.main:main"
+vericlaim-image = "vericlaim.agents.image_agent:main"
+vericlaim-voice = "vericlaim.agents.voice_agent:main"
+vericlaim-yolo-world = "vericlaim.agents.yolo_world:main"
+vericlaim-naiscorp = "vericlaim.agents.naiscorp_model:main"
+vericlaim-evaluate-naiscorp = "vericlaim.evaluation.naiscorp:main"
+
 [project.optional-dependencies]
-ocr=["pytesseract>=0.3.10","Pillow>=10","opencv-python-headless>=4.9"]
-semantic=["sentence-transformers>=3.0","faiss-cpu>=1.8"]
-llm=["ollama>=0.4.0", "python-dotenv>=1.0.1"]
-api=["fastapi>=0.110","uvicorn>=0.27"]
-ui=["streamlit>=1.32"]
-dev=["pytest>=8","pytest-cov>=5"]
+ocr = ["pytesseract>=0.3.10", "Pillow>=10", "opencv-python-headless>=4.9"]
+semantic = ["sentence-transformers>=3.0", "faiss-cpu>=1.8"]
+llm = ["ollama>=0.4.0", "openai>=1.40", "python-dotenv>=1.0.1"]
+vision = ["ultralytics>=8.3", "Pillow>=10"]
+naiscorp = ["cardamage", "Pillow>=10"]
+voice = ["faster-whisper>=1.0"]
+cloud = ["modal>=0.64"]
+dev = ["pytest>=8", "pytest-cov>=5"]
+
 [tool.setuptools.packages.find]
-where=["src"]
+where = ["src"]
+
 [tool.pytest.ini_options]
-pythonpath=["src"]
-testpaths=["tests"]
+pythonpath = ["src"]
+testpaths = ["tests"]

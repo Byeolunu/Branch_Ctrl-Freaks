@@ -19,6 +19,7 @@ def _add(evidences: list[dict], *, evidence_id: str, source_type: str, source_re
 def build_evidence_store(form_result: dict[str, Any], document_results: list[dict[str, Any]], *,
                          rag_result: dict[str, Any] | None = None,
                          image_evidences: list[dict[str, Any]] | None = None,
+                         audio_evidences: list[dict[str, Any]] | None = None,
                          fraud: dict[str, Any] | None = None,
                          consistency: dict[str, Any] | None = None,
                          policy_record: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -101,12 +102,12 @@ def build_evidence_store(form_result: dict[str, Any], document_results: list[dic
                  confidence=1.0, attributes={"effective_from": policy_record["effective_from"],
                                              "effective_to": policy_record["effective_to"]})
 
-    for index, item in enumerate(image_evidences or []):
-        if item.get("source_type") != "image":
+    for index, item in enumerate([*(image_evidences or []), *(audio_evidences or [])]):
+        if item.get("source_type") not in {"image", "audio"}:
             continue
         _add(evidences, evidence_id=item.get("evidence_id", f"image-{index}"),
-             source_type="image", source_ref=item.get("source_ref", "image"),
-             claim=item.get("claim", "Preuve image fournie par Image Agent."),
+             source_type=item["source_type"], source_ref=item.get("source_ref", item["source_type"]),
+             claim=item.get("claim", f"Evidence supplied by {item['source_type']} agent."),
              confidence=item.get("confidence", 0.0), attributes=item.get("attributes", {}))
 
     # RAG citations are included only if the citation validator marked them valid.

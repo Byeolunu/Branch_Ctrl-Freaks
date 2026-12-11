@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from vericlaim.image_agent import CLASS_NAMES, VEHIDE_ROOT, _polygon_to_yolo, _select_sources
+from vericlaim.agents.image_agent import CLASS_NAMES, VEHIDE_ROOT, _polygon_to_yolo, _select_sources
 
 
 class YoloAnnotationConversionTests(unittest.TestCase):

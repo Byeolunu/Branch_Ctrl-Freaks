@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from typing import Any, Literal
 class Evidence(BaseModel):
     model_config=ConfigDict(extra="allow")
@@ -9,6 +9,7 @@ class Evidence(BaseModel):
     source_ref: str | None = None
     attributes: dict[str,Any] = Field(default_factory=dict)
 class Fraud(BaseModel):
+    model_config = ConfigDict(extra="allow")
     score: float = Field(ge=0,le=1)
     signals: list[str] = Field(default_factory=list)
 class Consistency(BaseModel):
@@ -21,3 +22,10 @@ class EvidenceStore(BaseModel):
     evidences: list[Evidence]
     fraud: Fraud
     consistency: Consistency
+
+    @model_validator(mode="after")
+    def evidence_ids_are_unique(self):
+        ids = [item.evidence_id for item in self.evidences]
+        if len(ids) != len(set(ids)):
+            raise ValueError("evidence_id values must be unique within an EvidenceStore")
+        return self

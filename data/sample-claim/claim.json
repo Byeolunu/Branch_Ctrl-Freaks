@@ -9,7 +9,7 @@
     "estimated_amount_eur": 1850
   },
   "policy": {
-    "policy_id": "POL-SYN-001",
+    "policy_id": "POL-SYN-AUTO-001",
     "coverage": "dommages collision",
     "deductible_eur": 300
   },

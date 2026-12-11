@@ -1,2 +1,2 @@
-# Select/install a PyTorch build compatible with your CUDA driver before training on GPU.
-ultralytics
+# Install a PyTorch build compatible with your CUDA driver first if needed.
+-e .[vision]

@@ -13,7 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any, Sequence
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 VEHIDE_ROOT = ROOT / "data" / "vehide"
 DEFAULT_ANNOTATIONS = VEHIDE_ROOT / "0Val_via_annos.json"
 DEFAULT_IMAGES = VEHIDE_ROOT / "validation" / "validation"
