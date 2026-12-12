@@ -12,7 +12,6 @@ data/vehide/validation/
 data/vehide/0Train_via_annos.json
 data/vehide/0Val_via_annos.json
 artifacts/vehide_yolo/
-outputs/
 /data/vehide/
 *.log
 participants-github.csv

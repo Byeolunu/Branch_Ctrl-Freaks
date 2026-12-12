@@ -1,0 +1,87 @@
+{
+  "status": "success",
+  "data": {
+    "claim_id": "CLM-DEMO-001",
+    "domain": "auto",
+    "declared_at": {
+      "value": "2026-11-18T09:30:00Z",
+      "status": "extracted",
+      "source_ref": "$.declared_at"
+    },
+    "policy_id": {
+      "value": "POL-SYN-AUTO-001",
+      "status": "extracted",
+      "source_ref": "$.policy.policy_id"
+    },
+    "policy_coverage": {
+      "value": "dommages collision",
+      "status": "extracted",
+      "source_ref": "$.policy.coverage"
+    },
+    "deductible_eur": {
+      "value": 300,
+      "status": "extracted",
+      "source_ref": "$.policy.deductible_eur"
+    },
+    "incident": {
+      "date": {
+        "value": "2026-11-17",
+        "status": "extracted",
+        "source_ref": "$.incident.date"
+      },
+      "type": {
+        "value": null,
+        "status": "missing",
+        "source_ref": "$.incident.type"
+      },
+      "location": {
+        "value": "Parking public - zone A",
+        "status": "extracted",
+        "source_ref": "$.incident.location"
+      },
+      "description": {
+        "value": "Choc lateral gauche lors d'une manoeuvre de stationnement.",
+        "status": "extracted",
+        "source_ref": "$.incident.description"
+      }
+    },
+    "estimated_amount_eur": {
+      "value": 1850,
+      "status": "extracted",
+      "source_ref": "$.incident.estimated_amount_eur"
+    },
+    "reported_by": {
+      "value": null,
+      "status": "missing",
+      "source_ref": "$.reported_by"
+    },
+    "attachments": [
+      {
+        "path": "damage-left-side.svg",
+        "declared_type": "image",
+        "actual_type": "image",
+        "source_ref": "$.attachments[0]"
+      },
+      {
+        "path": "damage-front-bumper.svg",
+        "declared_type": "image",
+        "actual_type": "image",
+        "source_ref": "$.attachments[1]"
+      },
+      {
+        "path": "damage-rear-view.svg",
+        "declared_type": "image",
+        "actual_type": "image",
+        "source_ref": "$.attachments[2]"
+      },
+      {
+        "path": "repair-estimate.txt",
+        "declared_type": "pdf",
+        "actual_type": "text",
+        "source_ref": "$.attachments[3]"
+      }
+    ],
+    "validation_errors": []
+  },
+  "errors": []
+}

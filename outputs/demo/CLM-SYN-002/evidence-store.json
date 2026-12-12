@@ -1,0 +1,105 @@
+{
+  "claim_id": "CLM-SYN-002",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "$.incident.date",
+      "claim": "La date du sinistre déclarée est le 2026-11-20.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident-date": "2026-11-20"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-description",
+      "source_type": "form",
+      "source_ref": "$.incident.description",
+      "claim": "La description déclarée du sinistre est : Front impact at low speed..",
+      "confidence": 1.0,
+      "attributes": {
+        "incident-description": "Front impact at low speed."
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "$.estimated_amount_eur",
+      "claim": "Le montant estimé déclaré est de 4200 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "declared-amount": 4200
+      }
+    },
+    {
+      "evidence_id": "ev-form-policy-id",
+      "source_type": "form",
+      "source_ref": "$.policy_id",
+      "claim": "L'identifiant de police déclaré est POL-SYN-AUTO-002.",
+      "confidence": 1.0,
+      "attributes": {
+        "policy-id": "POL-SYN-AUTO-002"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-pol-syn-auto-002-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-002/coverage",
+      "claim": "La police POL-SYN-AUTO-002 couvre : collision_damage, theft, glass.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "collision_damage",
+          "theft",
+          "glass"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-policy-pol-syn-auto-002-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-002/deductible_eur",
+      "claim": "La franchise de la police POL-SYN-AUTO-002 est de 500 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 500
+      }
+    },
+    {
+      "evidence_id": "ev-policy-pol-syn-auto-002-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-002/effective",
+      "claim": "La police POL-SYN-AUTO-002 est valide du 2026-01-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-citation-0-c-02",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-02",
+      "claim": "Clause C-02 : Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-02",
+        "quote": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage."
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": [
+      "NOT_EVALUATED: Fraud Aggregator has not run; score is a schema placeholder, not a risk assessment."
+    ]
+  },
+  "consistency": {
+    "status": "ambiguous",
+    "issues": [
+      "NOT_EVALUATED: Consistency Auditor has not run yet.",
+      "MISSING_EVIDENCE: no usable repair estimate was provided."
+    ]
+  }
+}

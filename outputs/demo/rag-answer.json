@@ -1,0 +1,135 @@
+{
+  "question": "Does the policy cover this incident?",
+  "retrieved": [
+    {
+      "chunk_id": "c-03-c3e6b5ca44ea",
+      "document": "auto-policy-synthetic.md",
+      "document_ref": "C:/Users/PREDATOR HELIOS 300/Documents/AI/AXA-Project/Branch_Ctrl-Freaks/data/synthetic-dataset/contracts/auto-policy-synthetic.md",
+      "clause_id": "C-03",
+      "title": "Evidence requirement",
+      "text": "## Clause C-03 - Evidence requirement\n\nThe claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+      "start_char": 344,
+      "end_char": 544,
+      "source_ref": "auto-policy-synthetic.md#C-03",
+      "metadata": {
+        "domain": "auto",
+        "section": "contract_clause",
+        "synthetic": true
+      },
+      "retrieval": {
+        "rrf_score": 0.016393,
+        "bm25_score": 2.5962988414402157,
+        "semantic_score": null,
+        "rerank_overlap": 3
+      }
+    },
+    {
+      "chunk_id": "c-01-95cf1d8e3def",
+      "document": "auto-policy-synthetic.md",
+      "document_ref": "C:/Users/PREDATOR HELIOS 300/Documents/AI/AXA-Project/Branch_Ctrl-Freaks/data/synthetic-dataset/contracts/auto-policy-synthetic.md",
+      "clause_id": "C-01",
+      "title": "Collision damage",
+      "text": "## Clause C-01 - Collision damage\n\nCollision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "start_char": 25,
+      "end_char": 212,
+      "source_ref": "auto-policy-synthetic.md#C-01",
+      "metadata": {
+        "domain": "auto",
+        "section": "contract_clause",
+        "synthetic": true
+      },
+      "retrieval": {
+        "rrf_score": 0.016129,
+        "bm25_score": 2.218366065760033,
+        "semantic_score": null,
+        "rerank_overlap": 3
+      }
+    },
+    {
+      "chunk_id": "c-05-f3aedaf84b06",
+      "document": "auto-policy-synthetic.md",
+      "document_ref": "C:/Users/PREDATOR HELIOS 300/Documents/AI/AXA-Project/Branch_Ctrl-Freaks/data/synthetic-dataset/contracts/auto-policy-synthetic.md",
+      "clause_id": "C-05",
+      "title": "Deductible",
+      "text": "## Clause C-05 - Deductible\n\nWhen a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "start_char": 767,
+      "end_char": 912,
+      "source_ref": "auto-policy-synthetic.md#C-05",
+      "metadata": {
+        "domain": "auto",
+        "section": "contract_clause",
+        "synthetic": true
+      },
+      "retrieval": {
+        "rrf_score": 0.015873,
+        "bm25_score": 1.4363719019677763,
+        "semantic_score": null,
+        "rerank_overlap": 2
+      }
+    },
+    {
+      "chunk_id": "c-04-ae75045ca482",
+      "document": "auto-policy-synthetic.md",
+      "document_ref": "C:/Users/PREDATOR HELIOS 300/Documents/AI/AXA-Project/Branch_Ctrl-Freaks/data/synthetic-dataset/contracts/auto-policy-synthetic.md",
+      "clause_id": "C-04",
+      "title": "Fraud review",
+      "text": "## Clause C-04 - Fraud review\n\nMaterial contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+      "start_char": 544,
+      "end_char": 767,
+      "source_ref": "auto-policy-synthetic.md#C-04",
+      "metadata": {
+        "domain": "auto",
+        "section": "contract_clause",
+        "synthetic": true
+      },
+      "retrieval": {
+        "rrf_score": 0.015625,
+        "bm25_score": 0.44845961543063684,
+        "semantic_score": null,
+        "rerank_overlap": 1
+      }
+    }
+  ],
+  "answer": {
+    "decision": "undetermined",
+    "answer": "undetermined",
+    "reasoning": [
+      "The policy coverage includes 'collision_damage' (from policy_coverage and policy_record).",
+      "The incident date (2026-11-17) is within the policy effective dates (2026-01-01 to 2026-12-31).",
+      "Clause C-01 states: 'Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.'",
+      "However, there is no explicit confirmation that the damage description ('Choc lateral gauche') is consistent with the repair estimate (estimated_amount_eur: 1850) or available history.",
+      "Clause C-03 requires human review for missing evidence but does not determine coverage.",
+      "The absence of a specific clause confirming consistency between incident and repair estimate means coverage cannot be definitively established.",
+      "Thus, the decision is undetermined."
+    ],
+    "citations": [
+      {
+        "clause_id": "C-01",
+        "quote": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event."
+      },
+      {
+        "clause_id": "C-03",
+        "quote": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review."
+      }
+    ],
+    "verification": {
+      "valid": true,
+      "citations": [
+        {
+          "clause_id": "C-01",
+          "quote": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+          "valid": true,
+          "source_ref": "auto-policy-synthetic.md#C-01"
+        },
+        {
+          "clause_id": "C-03",
+          "quote": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+          "valid": true,
+          "source_ref": "auto-policy-synthetic.md#C-03"
+        }
+      ],
+      "errors": []
+    },
+    "abstained": true
+  }
+}

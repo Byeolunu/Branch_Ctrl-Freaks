@@ -1,0 +1,79 @@
+[
+  {
+    "document": "repair-estimate.txt",
+    "status": "success",
+    "page_count": 1,
+    "text": "DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION\nReference: DEV-001\nVehicule: modele fictif VC-01\nZone: aile avant gauche et portiere avant gauche\nMontant total TTC: 1850 EUR\nDate du devis: 2026-11-18",
+    "pages": [
+      {
+        "page": 1,
+        "text": "DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION\nReference: DEV-001\nVehicule: modele fictif VC-01\nZone: aile avant gauche et portiere avant gauche\nMontant total TTC: 1850 EUR\nDate du devis: 2026-11-18",
+        "method": "plain_text",
+        "ocr_confidence": null,
+        "blocks": [],
+        "quality": {
+          "character_count": 194,
+          "word_count": 32,
+          "alphanumeric_ratio": 0.8041,
+          "quality_score": 0.8041,
+          "flags": []
+        }
+      }
+    ],
+    "quality": {
+      "low_quality_pages": [],
+      "mean_score": 0.8041
+    },
+    "errors": [],
+    "extracted_fields": {
+      "document_reference": {
+        "value": "DEV-001",
+        "status": "extracted",
+        "source_ref": "repair-estimate.txt#page=1:text=DEV-001",
+        "page": 1,
+        "extraction_method": "deterministic_regex"
+      },
+      "vehicle_reference": {
+        "value": "modele fictif VC-01",
+        "status": "extracted",
+        "source_ref": "repair-estimate.txt#page=1:text=modele fictif VC-01",
+        "page": 1,
+        "extraction_method": "deterministic_regex"
+      },
+      "repair_zone": {
+        "value": "aile avant gauche et portiere avant gauche",
+        "status": "extracted",
+        "source_ref": "repair-estimate.txt#page=1:text=aile avant gauche et portiere avant gauche",
+        "page": 1,
+        "extraction_method": "deterministic_regex"
+      },
+      "total_amount_eur": {
+        "value": 1850,
+        "status": "extracted",
+        "source_ref": "repair-estimate.txt#page=1:text=1850",
+        "page": 1,
+        "extraction_method": "deterministic_regex"
+      },
+      "estimate_date": {
+        "value": "2026-11-18",
+        "status": "extracted",
+        "source_ref": "repair-estimate.txt#page=1:text=2026-11-18",
+        "page": 1,
+        "extraction_method": "deterministic_regex"
+      },
+      "currency": {
+        "value": "EUR",
+        "status": "extracted",
+        "source_ref": "repair-estimate.txt#page=1:currency",
+        "page": 1
+      },
+      "tax_status": {
+        "value": "TTC",
+        "status": "extracted",
+        "source_ref": "repair-estimate.txt#page=1:TTC",
+        "page": 1
+      }
+    },
+    "document_type": "repair_estimate"
+  }
+]

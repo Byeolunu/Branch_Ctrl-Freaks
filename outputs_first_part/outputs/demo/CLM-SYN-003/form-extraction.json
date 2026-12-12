@@ -1,0 +1,75 @@
+{
+  "status": "success",
+  "data": {
+    "claim_id": "CLM-SYN-003",
+    "domain": "auto",
+    "declared_at": {
+      "value": null,
+      "status": "missing",
+      "source_ref": "$.declared_at"
+    },
+    "policy_id": {
+      "value": "POL-SYN-AUTO-003",
+      "status": "extracted",
+      "source_ref": "$.policy_id"
+    },
+    "policy_coverage": {
+      "value": null,
+      "status": "missing",
+      "source_ref": "$.coverage"
+    },
+    "deductible_eur": {
+      "value": null,
+      "status": "missing",
+      "source_ref": "$.deductible_eur"
+    },
+    "incident": {
+      "date": {
+        "value": "2026-11-25",
+        "status": "extracted",
+        "source_ref": "$.incident.date"
+      },
+      "type": {
+        "value": "collision",
+        "status": "extracted",
+        "source_ref": "$.incident.type"
+      },
+      "location": {
+        "value": null,
+        "status": "missing",
+        "source_ref": "$.incident.location"
+      },
+      "description": {
+        "value": "Major damage reported after an alleged overnight incident.",
+        "status": "extracted",
+        "source_ref": "$.incident.description"
+      }
+    },
+    "estimated_amount_eur": {
+      "value": 9800,
+      "status": "extracted",
+      "source_ref": "$.estimated_amount_eur"
+    },
+    "reported_by": {
+      "value": "policyholder",
+      "status": "extracted",
+      "source_ref": "$.reported_by"
+    },
+    "attachments": [
+      {
+        "path": "../sample-claim/damage-left-side.svg",
+        "declared_type": null,
+        "actual_type": "image",
+        "source_ref": "$.attachments[0]"
+      },
+      {
+        "path": "../sample-claim/repair-estimate.txt",
+        "declared_type": null,
+        "actual_type": "text",
+        "source_ref": "$.attachments[1]"
+      }
+    ],
+    "validation_errors": []
+  },
+  "errors": []
+}

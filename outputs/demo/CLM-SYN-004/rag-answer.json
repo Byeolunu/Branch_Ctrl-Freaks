@@ -1,0 +1,98 @@
+{
+  "question": "La panne mécanique sans collision est-elle couverte ?",
+  "retrieved": [
+    {
+      "chunk_id": "c-02-b985ec0c10c6",
+      "document": "auto-policy-synthetic.md",
+      "document_ref": "data/synthetic-dataset/contracts/auto-policy-synthetic.md",
+      "clause_id": "C-02",
+      "title": "Mechanical failure",
+      "text": "## Clause C-02 - Mechanical failure\n\nMechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+      "start_char": 212,
+      "end_char": 344,
+      "source_ref": "auto-policy-synthetic.md#C-02",
+      "metadata": {
+        "domain": "auto",
+        "section": "contract_clause",
+        "synthetic": true
+      },
+      "retrieval": {
+        "rrf_score": 0.016393,
+        "bm25_score": 8.053355102542064,
+        "semantic_score": null,
+        "rerank_overlap": 4
+      }
+    },
+    {
+      "chunk_id": "c-01-95cf1d8e3def",
+      "document": "auto-policy-synthetic.md",
+      "document_ref": "data/synthetic-dataset/contracts/auto-policy-synthetic.md",
+      "clause_id": "C-01",
+      "title": "Collision damage",
+      "text": "## Clause C-01 - Collision damage\n\nCollision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "start_char": 25,
+      "end_char": 212,
+      "source_ref": "auto-policy-synthetic.md#C-01",
+      "metadata": {
+        "domain": "auto",
+        "section": "contract_clause",
+        "synthetic": true
+      },
+      "retrieval": {
+        "rrf_score": 0.016129,
+        "bm25_score": 2.2872209514204442,
+        "semantic_score": null,
+        "rerank_overlap": 2
+      }
+    },
+    {
+      "chunk_id": "c-05-f3aedaf84b06",
+      "document": "auto-policy-synthetic.md",
+      "document_ref": "data/synthetic-dataset/contracts/auto-policy-synthetic.md",
+      "clause_id": "C-05",
+      "title": "Deductible",
+      "text": "## Clause C-05 - Deductible\n\nWhen a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "start_char": 767,
+      "end_char": 912,
+      "source_ref": "auto-policy-synthetic.md#C-05",
+      "metadata": {
+        "domain": "auto",
+        "section": "contract_clause",
+        "synthetic": true
+      },
+      "retrieval": {
+        "rrf_score": 0.015873,
+        "bm25_score": 0.9383587378707707,
+        "semantic_score": null,
+        "rerank_overlap": 1
+      }
+    }
+  ],
+  "answer": {
+    "decision": "not_covered",
+    "answer": "La panne mécanique sans collision est exclue de la couverture de collision damage en vertu de la clause C-02.",
+    "reasoning": [
+      "La clause C-02 stipule que la panne mécanique sans collision est exclue de la couverture de collision damage.",
+      "Cette exclusion est une condition nécessaire pour déterminer si la panne mécanique sans collision est couverte ou non."
+    ],
+    "citations": [
+      {
+        "clause_id": "C-02",
+        "quote": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage."
+      }
+    ],
+    "verification": {
+      "valid": true,
+      "citations": [
+        {
+          "clause_id": "C-02",
+          "quote": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+          "valid": true,
+          "source_ref": "auto-policy-synthetic.md#C-02"
+        }
+      ],
+      "errors": []
+    },
+    "abstained": false
+  }
+}

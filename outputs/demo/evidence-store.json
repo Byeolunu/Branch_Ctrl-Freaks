@@ -1,0 +1,224 @@
+{
+  "claim_id": "CLM-DEMO-001",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "claim": "La date du sinistre déclarée est le 2026-11-17.",
+      "confidence": 1.0,
+      "source_ref": "$.incident.date",
+      "attributes": {
+        "incident-date": "2026-11-17"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-location",
+      "source_type": "form",
+      "claim": "Le lieu du sinistre déclaré est : Parking public - zone A.",
+      "confidence": 1.0,
+      "source_ref": "$.incident.location",
+      "attributes": {
+        "incident-location": "Parking public - zone A"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-description",
+      "source_type": "form",
+      "claim": "La description déclarée du sinistre est : Choc lateral gauche lors d'une manoeuvre de stationnement..",
+      "confidence": 1.0,
+      "source_ref": "$.incident.description",
+      "attributes": {
+        "incident-description": "Choc lateral gauche lors d'une manoeuvre de stationnement."
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "claim": "Le montant estimé déclaré est de 1850 EUR.",
+      "confidence": 1.0,
+      "source_ref": "$.incident.estimated_amount_eur",
+      "attributes": {
+        "declared-amount": 1850
+      }
+    },
+    {
+      "evidence_id": "ev-form-policy-id",
+      "source_type": "form",
+      "claim": "L'identifiant de police déclaré est POL-SYN-AUTO-001.",
+      "confidence": 1.0,
+      "source_ref": "$.policy.policy_id",
+      "attributes": {
+        "policy-id": "POL-SYN-AUTO-001"
+      }
+    },
+    {
+      "evidence_id": "ev-form-policy-coverage",
+      "source_type": "form",
+      "claim": "La couverture déclarée dans le dossier est dommages collision.",
+      "confidence": 1.0,
+      "source_ref": "$.policy.coverage",
+      "attributes": {
+        "policy-coverage": "dommages collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-deductible",
+      "source_type": "form",
+      "claim": "La franchise déclarée dans le dossier est de 300 EUR.",
+      "confidence": 1.0,
+      "source_ref": "$.policy.deductible_eur",
+      "attributes": {
+        "deductible": 300
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-0-document-reference",
+      "source_type": "pdf",
+      "claim": "Le document porte la référence DEV-001.",
+      "confidence": 0.95,
+      "source_ref": "repair-estimate.txt#page=1:text=DEV-001",
+      "attributes": {
+        "document_reference": "DEV-001",
+        "document": "repair-estimate.txt"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-0-vehicle-reference",
+      "source_type": "pdf",
+      "claim": "Le devis mentionne le véhicule modele fictif VC-01.",
+      "confidence": 0.95,
+      "source_ref": "repair-estimate.txt#page=1:text=modele fictif VC-01",
+      "attributes": {
+        "vehicle_reference": "modele fictif VC-01",
+        "document": "repair-estimate.txt"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-0-repair-zone",
+      "source_type": "pdf",
+      "claim": "Le devis indique la zone de réparation suivante : aile avant gauche et portiere avant gauche.",
+      "confidence": 0.95,
+      "source_ref": "repair-estimate.txt#page=1:text=aile avant gauche et portiere avant gauche",
+      "attributes": {
+        "repair_zone": "aile avant gauche et portiere avant gauche",
+        "document": "repair-estimate.txt"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-0-total-amount-eur",
+      "source_type": "pdf",
+      "claim": "Le devis indique un montant total de 1850 EUR.",
+      "confidence": 0.95,
+      "source_ref": "repair-estimate.txt#page=1:text=1850",
+      "attributes": {
+        "total_amount_eur": 1850,
+        "document": "repair-estimate.txt"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-0-estimate-date",
+      "source_type": "pdf",
+      "claim": "La date du devis est 2026-11-18.",
+      "confidence": 0.95,
+      "source_ref": "repair-estimate.txt#page=1:text=2026-11-18",
+      "attributes": {
+        "estimate_date": "2026-11-18",
+        "document": "repair-estimate.txt"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-0-currency",
+      "source_type": "pdf",
+      "claim": "La devise du devis est EUR.",
+      "confidence": 0.95,
+      "source_ref": "repair-estimate.txt#page=1:currency",
+      "attributes": {
+        "currency": "EUR",
+        "document": "repair-estimate.txt"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-0-tax-status",
+      "source_type": "pdf",
+      "claim": "Le montant du devis est indiqué TTC.",
+      "confidence": 0.95,
+      "source_ref": "repair-estimate.txt#page=1:TTC",
+      "attributes": {
+        "tax_status": "TTC",
+        "document": "repair-estimate.txt"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-pol-syn-auto-001-coverage",
+      "source_type": "contract",
+      "claim": "La police POL-SYN-AUTO-001 couvre : collision_damage, theft, glass.",
+      "confidence": 1.0,
+      "source_ref": "policies.json#POL-SYN-AUTO-001/coverage",
+      "attributes": {
+        "coverage": [
+          "collision_damage",
+          "theft",
+          "glass"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-policy-pol-syn-auto-001-deductible",
+      "source_type": "contract",
+      "claim": "La franchise de la police POL-SYN-AUTO-001 est de 300 EUR.",
+      "confidence": 1.0,
+      "source_ref": "policies.json#POL-SYN-AUTO-001/deductible_eur",
+      "attributes": {
+        "deductible_eur": 300
+      }
+    },
+    {
+      "evidence_id": "ev-policy-pol-syn-auto-001-period",
+      "source_type": "contract",
+      "claim": "La police POL-SYN-AUTO-001 est valide du 2026-01-01 au 2026-12-31.",
+      "confidence": 1.0,
+      "source_ref": "policies.json#POL-SYN-AUTO-001/effective",
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-contract-citation-0-c-01",
+      "source_type": "contract",
+      "claim": "Clause C-01 : Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "source_ref": "auto-policy-synthetic.md#C-01",
+      "attributes": {
+        "clause_id": "C-01",
+        "quote": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event."
+      }
+    },
+    {
+      "evidence_id": "ev-contract-citation-1-c-03",
+      "source_type": "contract",
+      "claim": "Clause C-03 : The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+      "confidence": 1.0,
+      "source_ref": "auto-policy-synthetic.md#C-03",
+      "attributes": {
+        "clause_id": "C-03",
+        "quote": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review."
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": [
+      "NO_RULE_TRIGGERED: no configured discrepancy rule fired; this does not establish that a claim is fraud-free."
+    ],
+    "score_type": "deterministic_review_priority_heuristic",
+    "is_probability": false
+  },
+  "consistency": {
+    "status": "ambiguous",
+    "issues": [
+      "NOT_EVALUATED: Consistency Auditor has not run yet."
+    ]
+  }
+}
